@@ -6,6 +6,7 @@ const platformNames: Record<DiscussionLink['platform'], string> = {
   reddit: "Reddit",
   hackerNews: "Hacker News",
   lobsters: "Lobsters",
+  linkedin: "LinkedIn",
 };
 
 const platformOrder: Record<DiscussionLink['platform'], number> = {
@@ -13,15 +14,17 @@ const platformOrder: Record<DiscussionLink['platform'], number> = {
   lobsters: 1,
   reddit: 2,
   twitter: 3,
+  linkedin: 4,
 };
 
-// Brand logos from Simple Icons v16 (CC0):
+// Brand logos from Simple Icons (CC0), v16 except LinkedIn from v13.21.0:
 // https://github.com/simple-icons/simple-icons/tree/16.0.0/icons
 const platformIcons: Record<DiscussionLink['platform'], string> = {
   twitter: "x",
   reddit: "reddit",
   hackerNews: "hacker-news",
   lobsters: "lobsters",
+  linkedin: "linkedin",
 };
 
 type DiscussionLinksProps = {

@@ -7,7 +7,7 @@ export function getPostSlugs(): string[] {
 }
 
 export type DiscussionLink = {
-  platform: "twitter" | "reddit" | "hackerNews" | "lobsters";
+  platform: "twitter" | "reddit" | "hackerNews" | "lobsters" | "linkedin";
   url: string;
 }
 
