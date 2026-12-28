@@ -1,6 +1,7 @@
 export interface MetaProps {
   title: string,
   description: string,
+  canonicalUrl?: string,
   image?: string,
   date: string,
   /**

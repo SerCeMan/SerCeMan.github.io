@@ -68,6 +68,7 @@ const PostPage = ({source, frontMatter, postUrl}: PostPageProps): JSX.Element =>
   const customMeta: MetaProps = {
     title: `${frontMatter.title}`,
     description: frontMatter.description,
+    canonicalUrl: postUrl,
     image: frontMatter.image ? `${WEBSITE_HOST_URL}${frontMatter.image}` : undefined,
     date: frontMatter.date,
     type: 'article',

@@ -13,13 +13,14 @@ const Head = ({customMeta}: { customMeta?: MetaProps }): JSX.Element => {
     type: 'website',
     ...customMeta,
   };
+  const canonicalUrl = meta.canonicalUrl ?? `${WEBSITE_HOST_URL}${router.pathname}`;
 
   return (
     <NextHead>
       <title>{meta.title}</title>
       <meta content={meta.description} name="description"/>
-      <meta property="og:url" content={`${WEBSITE_HOST_URL}${router.asPath}`}/>
-      <link rel="canonical" href={`${WEBSITE_HOST_URL}${router.asPath}`}/>
+      <meta property="og:url" content={canonicalUrl}/>
+      <link rel="canonical" href={canonicalUrl}/>
       <link rel="alternate" type="application/rss+xml" title={`${meta.title} RSS Feed`}
             href={`${WEBSITE_HOST_URL}/feed.xml`}/>
       <meta property="og:type" content={meta.type}/>
