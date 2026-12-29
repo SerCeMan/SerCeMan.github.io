@@ -65,7 +65,7 @@ export const SubscribeForm = ({postUrl, postTitle}: SubscribeFormProps) => {
         <div>
           <p>
             If you liked this post, consider subscribing – I&apos;ll be sending an email every time I publish a new post, or{" "}
-            <a href={hackerNewsUrl}>sharing it on Hacker News</a> to help spread the word.
+            <a href={hackerNewsUrl}>sharing it on Hacker News</a>.
           </p>
           {/* It'd be great to learn why tailwind's pb-1 doesn't work in this case */}
           <div style={{paddingBottom: "1em"}}>
