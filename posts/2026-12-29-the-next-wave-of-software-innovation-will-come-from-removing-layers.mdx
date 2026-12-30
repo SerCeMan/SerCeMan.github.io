@@ -164,7 +164,6 @@ Today with AI agents, the balance of this previously stable trade-off is changin
 
 We're already starting to see some abstractions used less and less. For a while now, engineers have been replacing large third-party libraries with much smaller pieces of code tailored to the project's needs, and examples like [this one from Redis](https://github.com/redis/redis/pull/14661) are pretty much commonplace. But now there is an increasing number of stories out there of entire runtime layers being removed – GitHub [migrated Copilot runtime from Node to Rust](https://blog.github.com/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/), then Discord went down a similar path with [Project Phoenix](https://x.com/discord/status/2131136827193229591), and even Bazel has announced plans to [gradually move from Java to Rust](https://github.com/bazelbuild/bazel/issues/32824).
 
-
 Even more interestingly, [Amazon engineers](https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level) built cryptographic primitives directly in assembly while formally proving their correctness, which made some optimisations possible that would be incredibly hard to implement otherwise.
 
 ## What's next
@@ -174,6 +173,34 @@ In 2027, I do expect to see even more established projects start reconsidering t
 It's still unclear to me, though, how far down the abstraction stack most applications will go. While many applications could benefit from replacing heavy third-party libraries with much smaller snippets of code or even replacing an entire runtime, it's unlikely that many would gain much from going all the way down to assembly or running on a custom OS – the further down the stack we go, the more generic the established abstractions become.
 
 Those that can benefit, however, will push the boundaries of what's possible. And now that the trade-offs have changed, that's where I expect the next wave of software innovation to come from.
+
+## An Update
+
+This blog post has received a fair number of comments on the internet, so I thought I'd address some of the common themes here for the benefit of future readers and clarify my thinking where I perhaps wasn't as explicit as I could've been. Hopefully, this will make the above ideas less controversial.
+
+1. _Abstractions are useful for both humans and agents. Why remove them?_
+
+I wholeheartedly agree, and I'm by no means suggesting removing them all without careful consideration. Part of software engineering is being able to evaluate the trade-offs involved in adding or removing an abstraction for a particular software system. After all, [software engineering is programming integrated over time](https://abseil.io/resources/swe-book/html/ch01.html), and just because something is possible doesn't mean it makes sense to do it.
+
+However, what the article suggests we consider is whether there are cases where the trade-offs involved in using existing abstractions have changed and whether agents can build more suitable, more specific abstractions instead.
+
+2. _Aren't abstractions (what you know) and dependencies (what you depend on) different things?_
+
+Indeed, they are. It's a good callout, and I admit that I used the terminology somewhat liberally throughout the post. In the Redis example above, the agents helped remove a heavy dependency, while the abstraction itself hasn't changed, presumably because the existing one was already a good match.
+
+The two, however, often go together, and I anticipate that the biggest future wins will come from cases where the existing abstractions aren't a perfect fit and the replacement _dependency_ comes with a new _abstraction_.
+
+3. _The existing abstractions are great. Why change them?_
+
+For most applications, there might indeed be no reason to do so, even in the new reality. The existing layers have been worked on for a really long time, so changing them will always carry some risk. It's part of the trade-off that needs to be carefully considered, and the most likely answer is that it's not worth changing them.
+
+However, there are cases out there where doing so was previously too costly but might now be a perfectly rational thing to do.
+
+4. _It might be cheaper to rewrite the abstractions now, but is it cheap to maintain them?_
+
+It might not be, and the cost might or might not be worth it. It's up to us as engineers to evaluate the trade-off and make a call. This was the case before AI tools, and it's still the case now. Historically, it often made sense to pay a runtime cost to avoid significant upfront and ongoing engineering costs. Reusable software abstractions made that trade-off particularly attractive because its development costs could be shared across many applications.
+
+This article suggests that the trade-offs have changed with AI agents, but it's still our job to evaluate them on a case-by-case basis. I suspect some of the most interesting software innovations will come from engineers re-evaluating those trade-offs.
 
 ## Discuss on
 
