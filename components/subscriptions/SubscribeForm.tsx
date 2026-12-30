@@ -73,6 +73,7 @@ export const SubscribeForm = ({postUrl, postTitle}: SubscribeFormProps) => {
               <div className="max-w-sm mx-auto p-1 pr-0 flex flex-wrap items-center gap-2">
                 <input type="email"
                        name="email_address"
+                       aria-label="Email address"
                        placeholder="yourmail@example.com"
                        className="flex-1 min-w-0 rounded shadow-md p-3 text-grey-dark"
                        onChange={handleEmailChange}
